@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnBridge — Learn in your own language</title>
+<meta name="description" content="A study helper for students whose English is weak: homework explanations, notes, quizzes, flashcards, exam prep, timetable and timer in 47 languages.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">L</span><div><h1>LearnBridge</h1><p>Learn in your own language</p></div></div>
+  <button id="themeBtn" type="button">Dark</button>
+</header>
+
+<main>
+  <section class="hero card">
+    <h2 id="greeting">Assalamualaikum, student!</h2>
+    <p>Homework, notes, quiz aur exam revision — apni zaban mein, asaan alfaaz mein. For every subject, not only English.</p>
+    <label>Your language
+      <select id="language"></select>
+    </label>
+    <label>Your name <input id="name" placeholder="Student"></label>
+    <label>Class <input id="className" placeholder="12"></label>
+    <p class="muted" id="langCount"></p>
+  </section>
+
+  <nav class="tabs" aria-label="LearnBridge sections">
+    <button data-tab="homework" class="active">Homework</button>
+    <button data-tab="notes">Notes</button>
+    <button data-tab="exam">Exam Prep</button>
+    <button data-tab="quiz">Quiz</button>
+    <button data-tab="cards">Flashcards</button>
+    <button data-tab="plan">Timetable &amp; Timer</button>
+    <button data-tab="progress">Progress</button>
+  </nav>
+
+  <section id="tab-homework" class="card tabpane">
+    <h2>Homework explained simply</h2>
+    <label>Subject
+      <select id="subject"><option>Physics</option><option>Maths</option><option>Chemistry</option><option>Biology</option><option>English</option><option>History</option><option>Geography</option><option>Computer Science</option><option>Islamiyat</option><option>Other</option></select>
+    </label>
+    <label>Your question <textarea id="question" rows="3" placeholder="Gravity kya hai?"></textarea></label>
+    <div class="row"><button id="explainBtn" class="primary">Explain simply</button><button id="listenBtn">Listen</button></div>
+    <article id="answer" class="output" aria-live="polite">Your simple explanation will appear here.</article>
+  </section>
+
+  <section id="tab-notes" class="card tabpane" hidden>
+    <h2>Short notes maker</h2>
+    <label>Paste chapter text <textarea id="notesInput" rows="6" placeholder="Paste a long paragraph here..."></textarea></label>
+    <div class="row"><button id="notesBtn" class="primary">Make short notes</button><button id="notesListenBtn">Listen</button></div>
+    <article id="notesOut" class="output">Short notes will appear here.</article>
+  </section>
+
+  <section id="tab-exam" class="card tabpane" hidden>
+    <h2>Exam preparation</h2>
+    <label>Exam subject <input id="examSubject" placeholder="Physics"></label>
+    <label>Exam date <input id="examDate" type="date"></label>
+    <button id="examBtn" class="primary">Make revision plan</button>
+    <article id="examOut" class="output">Important questions and a revision plan will appear here.</article>
+  </section>
+
+  <section id="tab-quiz" class="card tabpane" hidden>
+    <h2>Quiz</h2><p id="quizScore" class="muted"></p>
+    <p id="quizQ"></p><div id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p>
+    <button id="quizNext">Next question</button>
+  </section>
+
+  <section id="tab-cards" class="card tabpane" hidden>
+    <h2>Flashcards</h2>
+    <button id="flashcard" class="flashcard" type="button">Tap to flip</button>
+    <div class="row"><button id="knowBtn">I know this</button><button id="dontKnowBtn">I don't know</button><button id="cardNextBtn">Next card</button></div>
+    <p id="cardStatus" class="muted"></p>
+  </section>
+
+  <section id="tab-plan" class="card tabpane" hidden>
+    <h2>Study timetable</h2>
+    <div class="row"><input id="ttTime" type="time"><input id="ttSubject" placeholder="Subject"><button id="ttAdd">Add</button></div>
+    <ul id="timetable"></ul>
+    <h2>Study timer</h2>
+    <p class="timer" id="timer">25:00</p>
+    <div class="row"><button id="timerStart" class="primary">Start 25 min</button><button id="timerStop">Stop</button></div>
+  </section>
+
+  <section id="tab-progress" class="card tabpane" hidden>
+    <h2>Your progress</h2>
+    <div id="progressOut" class="output"></div>
+    <button id="resetBtn">Reset saved progress</button>
+  </section>
+</main>
+<footer><p>LearnBridge — built for Cosmo Hacks 2026 (Middle/High School division). No account needed in this public edition; progress stays in your browser.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
